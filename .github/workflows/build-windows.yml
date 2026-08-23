@@ -30,7 +30,7 @@ jobs:
 
       - name: Package Windows installer (electron-builder)
         shell: powershell
-        run: npx electron-builder --win --x64
+        run:run: npx electron-builder --win --x64 --publish=never
 
       - name: List release files
         shell: powershell
