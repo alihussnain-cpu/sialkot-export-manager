@@ -1,0 +1,29 @@
+Sialkot Export Manager V3 - Build Readiness Fixes
+
+FIXED
+1. Electron TypeScript output layout corrected.
+   - rootDir changed from project root to src.
+   - src/main/index.ts now compiles to dist-electron/main/index.js, matching package.json "main".
+   - preload compiles to dist-electron/main/preload.js.
+   - production renderer path ../../dist/index.html now resolves correctly.
+
+2. GitHub Actions build fixed for ZIPs without package-lock.json.
+   - Removed setup-node npm cache option, which requires a dependency lock file and can fail before npm install.
+
+3. Added automatic build-layout verification.
+   - npm run build now verifies the renderer, Electron main process, preload, database and shared IPC outputs exist in the exact paths required by the packaged app.
+
+CHECKED
+- Windows target: NSIS x64.
+- Desktop shortcut enabled.
+- Custom install directory enabled.
+- SQLite database is stored under Electron userData/AppData in packaged mode.
+- SQL migrations are copied through extraResources and loaded from process.resourcesPath.
+- Vite uses base './' for file:// packaged loading.
+- DevTools only opens in development mode.
+- License verification uses only the public Ed25519 key in shipped source.
+- license-keys and signing scripts are excluded from the packaged app by the explicit electron-builder files list.
+- resources/icon.ico is a valid Windows ICO resource.
+
+FINAL BUILD REQUIREMENT
+The actual .exe still needs npm dependencies and a Windows build runner because better-sqlite3 is a native module. Use BUILD-WINDOWS.bat on Windows or the included GitHub Actions workflow.

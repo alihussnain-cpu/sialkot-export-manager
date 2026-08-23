@@ -1,0 +1,25 @@
+node_modules/
+dist/
+dist-electron/
+release/
+dev-data/
+
+*.db
+*.db-wal
+*.db-shm
+
+.env
+.env.*
+!.env.example
+
+# NEVER commit the vendor's private license-signing key.
+license-keys/private.pem
+license-keys/public.pem
+license-keys/
+license-keys-dev-test-archive/
+
+*.pem
+*.key
+
+*.log
+.DS_Store

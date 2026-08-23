@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+@layer components {
+  .input {
+    @apply w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-300;
+  }
+  .btn-primary {
+    @apply bg-brand-600 hover:bg-brand-700 text-white font-medium rounded-lg px-4 py-2 text-sm transition-colors disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-lg px-4 py-2 text-sm transition-colors;
+  }
+}
+
+/* Printing / "Save as PDF": Electron's native window.print() renders only
+   this page, so a document's Print view hides the app chrome (sidebar,
+   topbar, buttons) via .no-print and prints just .printable-document. */
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  .printable-document { box-shadow: none !important; margin: 0 !important; max-width: none !important; }
+}
